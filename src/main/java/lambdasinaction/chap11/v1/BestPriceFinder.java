@@ -11,6 +11,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -18,6 +20,8 @@ import lambdasinaction.chap11.ExchangeService;
 import lambdasinaction.chap11.ExchangeService.Money;
 
 public class BestPriceFinder {
+
+    private static final Logger LOG = Logger.getLogger(BestPriceFinder.class.getName());
 
     private final List<Shop> shops = Arrays.asList(new Shop("BestPrice"),
                                                    new Shop("LetsSaveBig"),
@@ -112,7 +116,7 @@ public class BestPriceFinder {
                 prices.add(/*shop.getName() +*/ " price is " + priceFuture.get());
             }
             catch (ExecutionException | InterruptedException e) {
-                e.printStackTrace();
+                LOG.log(Level.WARNING, "Failed to get a shop price", e);
             }
         }
         return prices;
