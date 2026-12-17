@@ -6,7 +6,7 @@ public interface Resizable extends Drawable{
     public void setWidth(int width);
     public void setHeight(int height);
     public void setAbsoluteSize(int width, int height);
-    //TODO: uncomment, read the README for instructions
+    // Exercise: uncomment the line below, see the README for instructions
     //public void setRelativeSize(int widthFactor, int heightFactor);
 }
 
