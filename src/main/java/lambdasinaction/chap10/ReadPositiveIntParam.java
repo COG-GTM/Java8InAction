@@ -35,7 +35,7 @@ public class ReadPositiveIntParam {
                 if (i > 0) {
                     return i;
                 }
-            } catch (NumberFormatException nfe) { }
+            } catch (NumberFormatException nfe) { /* not an integer: fall through to return 0 */ }
         }
         return 0;
     }
